@@ -11,6 +11,7 @@ import Vista.Login;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -46,8 +47,9 @@ public class Controlador implements ActionListener{
             
             if(met.BusquedaLogin(usu)){
                 System.out.println("encontrado");
+                JOptionPane.showMessageDialog(null, "conexion exitosa");
                 vis.jlblMensaje.setText("");
-
+                
             }else{
                 System.out.println("Usuario no encontrado");
                 vis.jlblMensaje.setText("Usuario y/o contraseña incorrectos");

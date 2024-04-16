@@ -16,8 +16,10 @@ public class metodos extends conexion {
     public boolean BusquedaLogin(usuario logi) {
 
         PreparedStatement ps = null;
+        PreparedStatement ps1 = null;
         Connection cn = getConexion();
         ResultSet rs = null;
+        ResultSet rs1 = null;
 
         String sql = "SELECT * FROM musuario WHERE Login=? and password=?";
         try {
@@ -27,30 +29,41 @@ public class metodos extends conexion {
             rs = ps.executeQuery();
 
             if (rs.next()) {
-                if(rs.getString("EdoCta").equals(true)){
-                System.out.println(rs.getString("login") + " " + rs.getString("EdoCta"));
-                
-               /* SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM-dd");
+                if (rs.getString("EdoCta").equals("true")) {
+                    System.out.println(logi.getFech());
+                    String sql1 = "SELECT * FROM musuario WHERE FecIni<=? and Login=?";
+                    ps = cn.prepareStatement(sql1);
+                    ps.setString(1, logi.getFech());
+                    ps.setString(2, logi.getLogin());
+                    rs1 = ps.executeQuery();
+                    if (rs1.next()) {
+                        sql1 = "SELECT * FROM musuario WHERE FecVen>? and Login=?";
+                        ps = cn.prepareStatement(sql1);
+                        ps.setString(1, logi.getFech());
+                        ps.setString(2, logi.getLogin());
+                        rs1 = ps.executeQuery();
+                        if (rs1.next()) {
+                            System.out.println(rs.getString("login") + " " + rs.getString("EdoCta"));
+                            //return true;
+                        } else {
+                            JOptionPane.showMessageDialog(null, "Cuenta expirada \n"
+                                    + "contacte con un admistrador");
+                            sql = "UPDATE musuario SET EdoCta='false' WHERE Login=? and password=?";
+                            ps = cn.prepareStatement(sql);
+                            ps.setString(1, logi.getLogin());
+                            ps.setString(2, logi.getPassword());
+                            ps.execute();
 
-                java.util.Date fecha1 =  formato.parse(rs.getString("FecIni"));
-                java.util.Date fecha2 =  formato.parse(rs.getString("FecVen"));
-               Date fechaHoy = (Date) formato.parse(logi.getFech());
-                    System.out.println(fecha1);
-                    System.out.println(fecha2);
-                    System.out.println(fechaHoy);
-                if (fechaHoy.after(fecha2)) {
-                    JOptionPane.showMessageDialog(null, "El estado de la cuenta esta vencido");
-                    sql = "UPDATE musuario SET EdoCta=false WHERE Login=? and password=?";
-                    ps = cn.prepareStatement(sql);
-                    ps.setString(1, logi.getLogin());
-                    ps.setString(2, logi.getPassword());
-                    ps.execute();
-                }else if(fechaHoy.before(fecha1)){
-                    JOptionPane.showMessageDialog(null, "Cuenta no activa contacte con un administrador");
-                    return false;
-                }*/
-                return true;
-                }else{
+                            return false;
+                        }
+                    } else {
+                        JOptionPane.showMessageDialog(null, "Cuenta sin activar \n"
+                                + "contacte con un admistrador");
+                        return false;
+                    }
+
+                    return true;
+                } else {
                     JOptionPane.showMessageDialog(null, "Estado de cuenta inactivo\n"
                             + "contacte con un administrador");
                     return false;
