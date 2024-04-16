@@ -14,13 +14,13 @@ public class conexion {
     private final String base = "mybdcomp4b4";
     private final String user ="root";
     private final String password = "admin";
-    private final String url = "jdvc:mysql://localhost:3306/"+base;
+    private final String url = "jdbc:mysql://localhost/"+base;
     private Connection con;
     
     public Connection getConexion(){
         
         try{
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             con = (Connection) DriverManager.getConnection(this.url,this.user,this.password);
             
         }catch(SQLException e){

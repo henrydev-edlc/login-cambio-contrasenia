@@ -11,7 +11,7 @@ import java.sql.ResultSet;
 
 public class metodos extends conexion {
     
-    public static boolean BusquedaLogin(usuario logi){
+    public boolean BusquedaLogin(usuario logi){
         PreparedStatement ps=null;
         Connection cn = getConexion();
         ResultSet rs = null;
