@@ -37,10 +37,12 @@ public class Controlador implements ActionListener{
     public void actionPerformed(ActionEvent e){
         if(e.getSource() == vis.jbtnAceptar){
             usu.setLogin(vis.jtxtLogin.getText());
-            //usu.setPassword(logins.jpasPassword.getText());
+            usu.setPassword(vis.jpasPassword.getText());
             
             if(met.BusquedaLogin(usu)){
                 System.out.println("encontrado");
+            }else{
+                System.out.println("Usuario no encontrado");
             }
         }
     }
